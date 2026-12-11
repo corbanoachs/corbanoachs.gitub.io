@@ -99,15 +99,23 @@ PROJECTS = [
     },
     {
         "slug": "cannon-model", "title": "Machined aluminum cannon model", "category": "Manual machining", "course": "Manufacturing coursework",
-        "summary": "An aluminum model and carriage for a manual machining course project.",
+        "summary": "A nonfunctional aluminum display model and carriage made for a manual machining course.",
         "image": ("shop-cannon-model.webp", "Finished aluminum model on its carriage"), "shop_photo": "cannon",
-        "gallery_title": "Alternate view", "gallery_kind": "shop",
-        "gallery": [("shop-cannon-model-alternate.webp", "Rear three-quarter view of the assembled aluminum model")],
+        "gallery_title": "Project photos", "gallery_kind": "shop",
+        "gallery": [
+            ("shop-cannon-model-parts.webp", "Individual parts laid out before assembly"),
+            ("shop-cannon-model-alternate.webp", "Rear three-quarter view of the assembled aluminum model"),
+        ],
+        "file": ("shop-cannon-technical-drawings.pdf", "View technical drawings"),
         "sections": [("Shop experience", "The project gave me practice working from a print, using manual shop equipment, and inspecting machined components.")],
     },
     {
         "slug": "sheet-metal-flower", "title": "Sheet metal flower", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
         "summary": "A fabrication project that uses formed sheet metal to create a flower.",
+        "sections": [
+            ("Base and stem", "I chamfered the wooden base on the mill and drilled its center hole, then turned a tapered mount from aluminum stock on the lathe. I cut the stem with a hacksaw, cleaned the surface with abrasive pads, and dressed the ends on a grinder. I drilled an end hole on the lathe and tapped it. On the mill, I used a jig to hold the stem while I drilled the hole for the leaves."),
+            ("Petals and leaves", "I traced the petal pattern onto sheet metal and cut out three blanks. I fastened them together with a screw and nut, bent the individual petals into shape, and screwed the flower into the stem. For the leaves, I traced and cut the sheet metal, punched the attachment holes, set a rivet to join the leaves to the stem, and bent the leaves to their final shape."),
+        ],
         "image": ("shop-flower.webp", "Finished sheet metal flower showing formed petals, leaves, and its wooden base"), "shop_photo": "flower",
         "card_photo": ("shop-flower-petals.webp", "Close-up of the layered sheet metal petals"),
         "gallery_title": "Petals and leaves", "gallery_kind": "shop",
@@ -119,6 +127,9 @@ PROJECTS = [
     {
         "slug": "topper-box", "title": "Sheet metal topper box", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
         "summary": "A sheet metal fabrication project that turns flat stock into a box.",
+        "sections": [
+            ("Fabrication process", "I marked the layout on the sheet metal with a scriber and cut the pieces using a notcher. I bent the pieces to form the box, lid, and handle, then riveted the handle to the lid. I finished by making small forming adjustments to flatten the sides and clean up the shape."),
+        ],
         "image": ("shop-topper-box.webp", "Finished sheet metal topper box with its lid closed"), "shop_photo": "topper",
         "gallery_title": "Inside the box",
         "gallery_kind": "shop",
