@@ -92,6 +92,8 @@ PROJECTS = [
         "slug": "dice", "title": "Machined dice", "category": "Manual machining", "course": "Manufacturing coursework",
         "summary": "A small machining project with a drawing that shows the six faces and their pip layouts.",
         "image": ("shop-dice.webp", "Finished machined die showing its faces and recessed pips"), "shop_photo": "dice",
+        "gallery_title": "Alternate view", "gallery_kind": "shop",
+        "gallery": [("shop-dice-alternate.webp", "Opposite corner view showing three other faces of the die")],
         "sections": [("Technical drawing", "The drawing shows the faces of the die and the placement of the pips. It provides a reference for the geometry of the finished part.")],
         "file": ("dice-technical-drawing.pdf", "View dice technical drawing"),
     },
@@ -99,12 +101,20 @@ PROJECTS = [
         "slug": "cannon-model", "title": "Machined aluminum cannon model", "category": "Manual machining", "course": "Manufacturing coursework",
         "summary": "An aluminum model and carriage for a manual machining course project.",
         "image": ("shop-cannon-model.webp", "Finished aluminum model on its carriage"), "shop_photo": "cannon",
+        "gallery_title": "Alternate view", "gallery_kind": "shop",
+        "gallery": [("shop-cannon-model-alternate.webp", "Rear three-quarter view of the assembled aluminum model")],
         "sections": [("Shop experience", "The project gave me practice working from a print, using manual shop equipment, and inspecting machined components.")],
     },
     {
         "slug": "sheet-metal-flower", "title": "Sheet metal flower", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
         "summary": "A fabrication project that uses formed sheet metal to create a flower.",
         "image": ("shop-flower.webp", "Finished sheet metal flower showing formed petals, leaves, and its wooden base"), "shop_photo": "flower",
+        "card_photo": ("shop-flower-petals.webp", "Close-up of the layered sheet metal petals"),
+        "gallery_title": "Petals and leaves", "gallery_kind": "shop",
+        "gallery": [
+            ("shop-flower-petals.webp", "Close-up of the layered sheet metal petals"),
+            ("shop-flower-leaves.webp", "Formed leaves and stem mounted on the wooden base"),
+        ],
     },
     {
         "slug": "topper-box", "title": "Sheet metal topper box", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
@@ -112,12 +122,17 @@ PROJECTS = [
         "image": ("shop-topper-box.webp", "Finished sheet metal topper box with its lid closed"), "shop_photo": "topper",
         "gallery_title": "Inside the box",
         "gallery_kind": "shop",
-        "gallery": [("shop-topper-box-open.webp", "Open topper box showing the formed sides and interior")],
+        "gallery": [
+            ("shop-topper-box-open.webp", "Open topper box showing the formed sides and interior"),
+            ("shop-topper-box-corner.webp", "Close-up of a formed interior corner"),
+            ("shop-topper-box-lid.webp", "Underside of the lid showing the handle fasteners"),
+        ],
     },
     {
         "slug": "honey-jar", "title": "Honey jar and lid", "category": "CAD & visualization", "course": "SolidWorks project",
         "summary": "I measured a physical honey jar and lid, recreated both parts in SolidWorks, and made a rendering and motion study.",
         "image": ("honey-jar-render.webp", "Final render of the assembled honey jar and lid"),
+        "card_image": True,
         "drawing": True,
         "video": ("honey-jar-motion.mp4", "honey-jar-render.webp", "The rendered jar tips onto its side, and the lid separates from the jar."),
         "sections": [
@@ -136,6 +151,7 @@ PROJECTS = [
         "course": "ETECH-201 · Communication of Engineering Design",
         "summary": "I modeled a four-part chain link assembly, documented it with an exploded drawing, and animated the parts in SolidWorks.",
         "image": ("chain-link-assembly.webp", "Assembled chain link with its pins in place"),
+        "card_image": True,
         "drawing": True,
         "video": ("chain-link-motion.mp4", "chain-link-assembly.webp", "The animation shows the pins and link components separating from and returning to the assembled position."),
         "sections": [
@@ -208,7 +224,7 @@ def cover_class(project):
 def project_card(project, featured=False):
     cover = ""
     if (featured or project.get("card_image") or "shop_photo" in project) and "image" in project:
-        image, alt = project["image"]
+        image, alt = project.get("card_photo", project["image"])
         modifier = cover_class(project)
         cover = f'<img class="card-image{modifier}" src="assets/{image}" alt="{escape(alt)}" loading="lazy">'
     if featured and not cover and "steps" in project:

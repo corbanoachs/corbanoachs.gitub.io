@@ -132,16 +132,16 @@ dd { margin: 0; }
   .contact, .reference-list { grid-template-columns: 1fr; }
 }
 
-.shop-photo { --photo-position: center 55%; }
-.shop-photo-dice, .shop-photo-topper { --photo-position: center 58%; }
-.shop-photo-flower { --photo-position: center 44%; }
-.card-image.shop-photo, .detail-cover.shop-photo img { object-position: var(--photo-position); }
+/* Keep the subject in frame on cards while showing the complete photo on its project page. */
+.shop-photo { --photo-position: center 75%; }
+.shop-photo-flower { --photo-position: center 82%; }
+.card-image.shop-photo { object-position: var(--photo-position); }
 .detail-cover.shop-photo a { display: block; }
-.detail-cover.shop-photo img { aspect-ratio: 5 / 4; }
-.detail-cover.shop-photo-flower img { aspect-ratio: 4 / 5; }
-.shop-gallery { grid-template-columns: minmax(0, 31rem); }
+.detail-cover.shop-photo img { aspect-ratio: auto; }
+.shop-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.shop-gallery figure:only-child { max-width: 31rem; }
 .shop-gallery img, .shop-gallery figure:last-child img {
   height: auto;
   aspect-ratio: 4 / 3;
-  object-position: center 56%;
+  object-position: center 70%;
 }
