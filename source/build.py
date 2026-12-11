@@ -27,57 +27,17 @@ PROJECTS = [
         "file": ("stemm-expo-presentation.pdf", "View design review slides"),
     },
     {
-        "slug": "hockey-puck", "title": "Cast epoxy hockey puck", "category": "Plastics processing",
-        "course": "ETECH-251 · Fundamentals of Plastics Materials and Processing",
-        "summary": "I used a 3D-printed SolidWorks model as the pattern for a silicone mold, then cast a hockey puck in epoxy.",
-        "sections": [
-            ("Pattern and mold", "I modeled the puck in SolidWorks and 3D printed it. I attached a sprue to the pattern, built a mold box, and poured silicone around the pattern."),
-            ("Casting", "I cut open the cured silicone mold, removed the printed pattern, and poured epoxy to produce the final puck."),
-            ("Results", "The epoxy replica weighed 6.24 g compared with 3.54 g for the printed pattern. Both the diameter and height were within about 0.1 cm of the pattern. An air bubble in the mold left extra material that I trimmed and sanded off."),
-            ("What I would change", "The cast stayed soft because it did not fully cure. The exact cause was unconfirmed. For another run, I would measure a fresh batch of resin and curing agent, release trapped air from the silicone before it sets, and allow the epoxy to cure fully before demolding."),
-        ],
-        "steps": ["SolidWorks model", "3D-printed pattern", "Silicone mold", "Epoxy casting"],
-        "image": ("puck-pattern.webp", "Red 3D-printed pattern used to make the silicone mold"),
-        "gallery_title": "From CAD to casting",
-        "gallery": [
-            ("puck-model.webp", "Hockey puck modeled in SolidWorks"),
-            ("puck-pattern.webp", "FDM-printed puck pattern"),
-            ("puck-mold-box.webp", "Printed pattern and sprue set inside the mold box"),
-            ("puck-silicone.webp", "Silicone mold after pouring"),
-            ("puck-mold-cast.webp", "Mold with the epoxy puck visible"),
-            ("puck-cast.webp", "Epoxy puck after demolding"),
-        ],
-        "file": ("investment-casting-lab-report.docx", "Download lab report"),
-    },
-    {
         "slug": "hammer", "title": "Machined hammer", "category": "Manual machining",
         "course": "Manufacturing coursework",
         "summary": "A machining project documented with prints for the hammer head and handle.",
-        "image": ("hammer-drawing.webp", "Scanned technical drawing for the hammer project"), "drawing": True,
+        "image": ("shop-hammer.webp", "Finished machined hammer"), "shop_photo": "hammer",
+        "gallery_title": "Hammer components",
+        "gallery_kind": "shop",
+        "gallery": [("shop-hammer-components.webp", "Hammer head, handle, and end pieces laid out before assembly")],
         "sections": [
             ("Drawing and fabrication", "The technical drawings document the head and handle. They show how the individual components fit together and provide the dimensions for fabrication."),
         ],
         "file": ("hammer-technical-drawing.pdf", "View hammer technical drawings"),
-    },
-    {
-        "slug": "dice", "title": "Machined dice", "category": "Manual machining", "course": "Manufacturing coursework",
-        "summary": "A small machining project with a drawing that shows the six faces and their pip layouts.",
-        "image": ("dice-drawing.webp", "Scanned technical drawing for the dice project"), "drawing": True,
-        "sections": [("Technical drawing", "The drawing shows the faces of the die and the placement of the pips. It provides a reference for the geometry of the finished part.")],
-        "file": ("dice-technical-drawing.pdf", "View dice technical drawing"),
-    },
-    {
-        "slug": "cannon-model", "title": "Machined aluminum cannon model", "category": "Manual machining", "course": "Manufacturing coursework",
-        "summary": "An aluminum model and carriage for a manual machining course project.",
-        "sections": [("Shop experience", "The project gave me practice working from a print, using manual shop equipment, and inspecting machined components.")],
-    },
-    {
-        "slug": "sheet-metal-flower", "title": "Sheet metal flower", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
-        "summary": "A fabrication project that uses formed sheet metal to create a flower.",
-    },
-    {
-        "slug": "topper-box", "title": "Sheet metal topper box", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
-        "summary": "A sheet metal fabrication project that turns flat stock into a box.",
     },
     {
         "slug": "fred", "title": "FRED drinking bird assembly", "category": "CAD & visualization", "course": "ETECH-201 · Communication of Engineering Design",
@@ -103,6 +63,56 @@ PROJECTS = [
             ("fred-leg.webp", "Leg modeled by my teammate"),
             ("fred-cup.webp", "Cup modeled by my teammate"),
         ],
+    },
+    {
+        "slug": "hockey-puck", "title": "Cast epoxy hockey puck", "category": "Plastics processing",
+        "course": "ETECH-251 · Fundamentals of Plastics Materials and Processing",
+        "summary": "I used a 3D-printed SolidWorks model as the pattern for a silicone mold, then cast a hockey puck in epoxy.",
+        "sections": [
+            ("Pattern and mold", "I modeled the puck in SolidWorks and 3D printed it. I attached a sprue to the pattern, built a mold box, and poured silicone around the pattern."),
+            ("Casting", "I cut open the cured silicone mold, removed the printed pattern, and poured epoxy to produce the final puck."),
+            ("Results", "The epoxy replica weighed 6.24 g compared with 3.54 g for the printed pattern. Both the diameter and height were within about 0.1 cm of the pattern. An air bubble in the mold left extra material that I trimmed and sanded off."),
+            ("What I would change", "The cast stayed soft because it did not fully cure. The exact cause was unconfirmed. For another run, I would measure a fresh batch of resin and curing agent, release trapped air from the silicone before it sets, and allow the epoxy to cure fully before demolding."),
+        ],
+        "steps": ["SolidWorks model", "3D-printed pattern", "Silicone mold", "Epoxy casting"],
+        "image": ("puck-pattern.webp", "Red 3D-printed pattern used to make the silicone mold"),
+        "card_image": True,
+        "gallery_title": "From CAD to casting",
+        "gallery": [
+            ("puck-model.webp", "Hockey puck modeled in SolidWorks"),
+            ("puck-pattern.webp", "FDM-printed puck pattern"),
+            ("puck-mold-box.webp", "Printed pattern and sprue set inside the mold box"),
+            ("puck-silicone.webp", "Silicone mold after pouring"),
+            ("puck-mold-cast.webp", "Mold with the epoxy puck visible"),
+            ("puck-cast.webp", "Epoxy puck after demolding"),
+        ],
+        "file": ("investment-casting-lab-report.docx", "Download lab report"),
+    },
+    {
+        "slug": "dice", "title": "Machined dice", "category": "Manual machining", "course": "Manufacturing coursework",
+        "summary": "A small machining project with a drawing that shows the six faces and their pip layouts.",
+        "image": ("shop-dice.webp", "Finished machined die showing its faces and recessed pips"), "shop_photo": "dice",
+        "sections": [("Technical drawing", "The drawing shows the faces of the die and the placement of the pips. It provides a reference for the geometry of the finished part.")],
+        "file": ("dice-technical-drawing.pdf", "View dice technical drawing"),
+    },
+    {
+        "slug": "cannon-model", "title": "Machined aluminum cannon model", "category": "Manual machining", "course": "Manufacturing coursework",
+        "summary": "An aluminum model and carriage for a manual machining course project.",
+        "image": ("shop-cannon-model.webp", "Finished aluminum model on its carriage"), "shop_photo": "cannon",
+        "sections": [("Shop experience", "The project gave me practice working from a print, using manual shop equipment, and inspecting machined components.")],
+    },
+    {
+        "slug": "sheet-metal-flower", "title": "Sheet metal flower", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
+        "summary": "A fabrication project that uses formed sheet metal to create a flower.",
+        "image": ("shop-flower.webp", "Finished sheet metal flower showing formed petals, leaves, and its wooden base"), "shop_photo": "flower",
+    },
+    {
+        "slug": "topper-box", "title": "Sheet metal topper box", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
+        "summary": "A sheet metal fabrication project that turns flat stock into a box.",
+        "image": ("shop-topper-box.webp", "Finished sheet metal topper box with its lid closed"), "shop_photo": "topper",
+        "gallery_title": "Inside the box",
+        "gallery_kind": "shop",
+        "gallery": [("shop-topper-box-open.webp", "Open topper box showing the formed sides and interior")],
     },
     {
         "slug": "honey-jar", "title": "Honey jar and lid", "category": "CAD & visualization", "course": "SolidWorks project",
@@ -190,11 +200,16 @@ def layout(title, description, content, prefix=""):
 </html>
 """
 
+def cover_class(project):
+    if "shop_photo" in project:
+        return f' shop-photo shop-photo-{project["shop_photo"]}'
+    return " drawing" if project.get("drawing") else ""
+
 def project_card(project, featured=False):
     cover = ""
-    if featured and "image" in project:
+    if (featured or project.get("card_image") or "shop_photo" in project) and "image" in project:
         image, alt = project["image"]
-        modifier = " drawing" if project.get("drawing") else ""
+        modifier = cover_class(project)
         cover = f'<img class="card-image{modifier}" src="assets/{image}" alt="{escape(alt)}" loading="lazy">'
     if featured and not cover and "steps" in project:
         items = "".join(f"<li>{step}</li>" for step in project["steps"])
@@ -217,14 +232,18 @@ def project_page(project):
     cover = ""
     if "image" in project:
         image, alt = project["image"]
-        modifier = " drawing" if project.get("drawing") else ""
-        cover = f'<figure class="detail-cover{modifier}"><img src="../assets/{image}" alt="{escape(alt)}"><figcaption>{escape(alt)}</figcaption></figure>'
+        modifier = cover_class(project)
+        photo = f'<img src="../assets/{image}" alt="{escape(alt)}">'
+        if "shop_photo" in project:
+            photo = f'<a href="../assets/{image}" aria-label="Open full-size image: {escape(alt)}">{photo}</a>'
+        cover = f'<figure class="detail-cover{modifier}">{photo}<figcaption>{escape(alt)}</figcaption></figure>'
     sections = "".join(f'<section class="prose"><h2>{title}</h2><p>{body}</p></section>' for title, body in project.get("sections", []))
     gallery = ""
     if "gallery" in project:
         figures = "".join(f'<figure><a href="../assets/{name}" aria-label="Open full-size image: {escape(caption)}"><img src="../assets/{name}" alt="{escape(caption)}" loading="lazy"></a><figcaption>{escape(caption)}</figcaption></figure>' for name, caption in project["gallery"])
         heading = project.get("gallery_title", "Prototype to expo")
-        gallery_class = "gallery-grid cad-gallery" if project.get("gallery_kind") == "cad" else "gallery-grid"
+        gallery_kind = project.get("gallery_kind")
+        gallery_class = f"gallery-grid {gallery_kind}-gallery" if gallery_kind else "gallery-grid"
         gallery = f'<section class="gallery"><h2>{heading}</h2><div class="{gallery_class}">{figures}</div></section>'
     motion = ""
     if "video" in project:

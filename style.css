@@ -131,3 +131,17 @@ dd { margin: 0; }
 @media (max-width: 630px) {
   .contact, .reference-list { grid-template-columns: 1fr; }
 }
+
+.shop-photo { --photo-position: center 55%; }
+.shop-photo-dice, .shop-photo-topper { --photo-position: center 58%; }
+.shop-photo-flower { --photo-position: center 44%; }
+.card-image.shop-photo, .detail-cover.shop-photo img { object-position: var(--photo-position); }
+.detail-cover.shop-photo a { display: block; }
+.detail-cover.shop-photo img { aspect-ratio: 5 / 4; }
+.detail-cover.shop-photo-flower img { aspect-ratio: 4 / 5; }
+.shop-gallery { grid-template-columns: minmax(0, 31rem); }
+.shop-gallery img, .shop-gallery figure:last-child img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-position: center 56%;
+}
