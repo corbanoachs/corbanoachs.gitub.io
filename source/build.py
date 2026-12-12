@@ -128,7 +128,7 @@ PROJECTS = [
         "slug": "topper-box", "title": "Sheet metal topper box", "category": "Sheet metal fabrication", "course": "Manufacturing coursework",
         "summary": "A sheet metal fabrication project that turns flat stock into a box.",
         "sections": [
-            ("Fabrication process", "I marked the layout on the sheet metal with a scriber and cut the pieces using a notcher. I bent the pieces to form the box, lid, and handle, then riveted the handle to the lid. I finished by making small forming adjustments to flatten the sides and clean up the shape."),
+            ("Fabrication process", "I marked the layout on the sheet metal with a scriber and cut the pieces using a notcher. I bent the pieces to form the box, lid, and handle. I spot-welded the box sides together and riveted the handle to the lid. I finished by making small forming adjustments to flatten the sides and clean up the shape."),
         ],
         "image": ("shop-topper-box.webp", "Finished sheet metal topper box with its lid closed"), "shop_photo": "topper",
         "gallery_title": "Inside the box",
@@ -232,12 +232,25 @@ def cover_class(project):
         return f' shop-photo shop-photo-{project["shop_photo"]}'
     return " drawing" if project.get("drawing") else ""
 
+def flower_photo(image, caption, prefix, enlarge=False):
+    photo_id = Path(image).stem
+    frame = f'<span class="flower-frame {photo_id}"><img src="{prefix}assets/{image}" alt="{escape(caption)}" loading="lazy"></span>'
+    if not enlarge:
+        return frame
+    return f"""<button class="flower-photo-button" type="button" popovertarget="{photo_id}" aria-label="Enlarge photo: {escape(caption)}">{frame}</button>
+    <div class="flower-photo-preview" id="{photo_id}" role="dialog" aria-label="{escape(caption)}" popover>
+      <button class="button secondary" type="button" popovertarget="{photo_id}" popovertargetaction="hide">Close</button>
+      {frame}
+    </div>"""
+
 def project_card(project, featured=False):
     cover = ""
     if (featured or project.get("card_image") or "shop_photo" in project) and "image" in project:
         image, alt = project.get("card_photo", project["image"])
         modifier = cover_class(project)
         cover = f'<img class="card-image{modifier}" src="assets/{image}" alt="{escape(alt)}" loading="lazy">'
+        if project.get("shop_photo") == "flower":
+            cover = f'<div class="flower-card-image">{flower_photo(image, alt, "")}</div>'
     if featured and not cover and "steps" in project:
         items = "".join(f"<li>{step}</li>" for step in project["steps"])
         cover = f'<ol class="card-process" aria-label="Casting workflow">{items}</ol>'
@@ -261,17 +274,25 @@ def project_page(project):
         image, alt = project["image"]
         modifier = cover_class(project)
         photo = f'<img src="../assets/{image}" alt="{escape(alt)}">'
-        if "shop_photo" in project:
+        if project.get("shop_photo") == "flower":
+            photo = flower_photo(image, alt, "../", enlarge=True)
+        elif "shop_photo" in project:
             photo = f'<a href="../assets/{image}" aria-label="Open full-size image: {escape(alt)}">{photo}</a>'
         cover = f'<figure class="detail-cover{modifier}">{photo}<figcaption>{escape(alt)}</figcaption></figure>'
     sections = "".join(f'<section class="prose"><h2>{title}</h2><p>{body}</p></section>' for title, body in project.get("sections", []))
     gallery = ""
     if "gallery" in project:
-        figures = "".join(f'<figure><a href="../assets/{name}" aria-label="Open full-size image: {escape(caption)}"><img src="../assets/{name}" alt="{escape(caption)}" loading="lazy"></a><figcaption>{escape(caption)}</figcaption></figure>' for name, caption in project["gallery"])
+        figures = []
+        for name, caption in project["gallery"]:
+            if project.get("shop_photo") == "flower":
+                photo = flower_photo(name, caption, "../", enlarge=True)
+            else:
+                photo = f'<a href="../assets/{name}" aria-label="Open full-size image: {escape(caption)}"><img src="../assets/{name}" alt="{escape(caption)}" loading="lazy"></a>'
+            figures.append(f'<figure>{photo}<figcaption>{escape(caption)}</figcaption></figure>')
         heading = project.get("gallery_title", "Prototype to expo")
         gallery_kind = project.get("gallery_kind")
         gallery_class = f"gallery-grid {gallery_kind}-gallery" if gallery_kind else "gallery-grid"
-        gallery = f'<section class="gallery"><h2>{heading}</h2><div class="{gallery_class}">{figures}</div></section>'
+        gallery = f'<section class="gallery"><h2>{heading}</h2><div class="{gallery_class}">{"".join(figures)}</div></section>'
     motion = ""
     if "video" in project:
         filename, poster, description = project["video"]

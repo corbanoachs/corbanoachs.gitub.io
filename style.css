@@ -134,7 +134,6 @@ dd { margin: 0; }
 
 /* Keep the subject in frame on cards while showing the complete photo on its project page. */
 .shop-photo { --photo-position: center 75%; }
-.shop-photo-flower { --photo-position: center 82%; }
 .card-image.shop-photo { object-position: var(--photo-position); }
 .detail-cover.shop-photo a { display: block; }
 .detail-cover.shop-photo img { aspect-ratio: auto; }
@@ -144,4 +143,71 @@ dd { margin: 0; }
   height: auto;
   aspect-ratio: 4 / 3;
   object-position: center 70%;
+}
+
+/* Lift the shadows in the topper box photos and preserve bright metal highlights. */
+.card-image.shop-photo-topper,
+.detail-cover.shop-photo-topper img,
+.shop-gallery img[src^="../assets/shop-topper-box-"] {
+  filter: contrast(.9) brightness(1.05);
+}
+
+/* Frame the original flower photos without changing the project details. */
+.flower-frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--flower-ratio, 4 / 3);
+}
+.shop-flower {
+  --flower-ratio: 235 / 300;
+  --flower-width: 191.49%;
+  --flower-left: -55.32%;
+  --flower-top: -12.67%;
+}
+.shop-flower-petals {
+  --flower-ratio: 255 / 223;
+  --flower-width: 176.47%;
+  --flower-left: -41.18%;
+  --flower-top: -51.57%;
+}
+.flower-frame > img {
+  position: absolute;
+  left: var(--flower-left, 0%);
+  top: var(--flower-top, 0%);
+  width: var(--flower-width, 100%);
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+  filter: contrast(.88) brightness(1.06);
+}
+.shop-flower-leaves img { filter: contrast(.94) brightness(1.03); }
+.flower-card-image {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  height: 185px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.flower-card-image .flower-frame { width: 100%; min-width: 215px; }
+.flower-photo-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.flower-photo-preview {
+  box-sizing: border-box;
+  width: min(90vw, 55rem);
+  padding: .75rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.flower-photo-preview::backdrop { background: rgb(0 0 0 / .72); }
+.flower-photo-preview .flower-frame {
+  width: min(100%, calc(72dvh * (var(--flower-ratio, 4 / 3))));
+  margin: .75rem auto 0;
 }
